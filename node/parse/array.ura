@@ -1,0 +1,25 @@
+fn parseArray(raw String, at &i32) Promise<Json>:
+    at += 1
+    node Json = Json::array()
+    self.skipWs(raw, at)
+    if at < raw.size and raw.data[at] == ']':
+        at += 1
+        return Promise::ok(node)
+    while True:
+        value Json
+        match self.parseValue(raw, at):
+            case fail(e):
+                return Promise::fail(e)
+            case pending():
+                return Promise::fail("json: parse pending\n")
+            case ok(got):
+                value = got
+        node.add(value)
+        self.skipWs(raw, at)
+        if at < raw.size and raw.data[at] == ',':
+            at += 1
+            continue
+        if at < raw.size and raw.data[at] == ']':
+            at += 1
+            return Promise::ok(node)
+        return Promise::fail("json: expected ']'\n")

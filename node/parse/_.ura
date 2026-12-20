@@ -1,0 +1,53 @@
+use "./string"
+use "./token"
+use "./object"
+use "./array"
+
+fn skipWs(raw String, at &i32):
+    while at < raw.size:
+        c char = raw.data[at]
+        if c != ' ' and c != '\t' and c != '\n' and c != '\r':
+            return
+        at += 1
+
+fn hexVal(c char) i32:
+    if c >= '0' and c <= '9':
+        return (c as i32) - ('0' as i32)
+    if c >= 'a' and c <= 'f':
+        return (c as i32) - ('a' as i32) + 10
+    if c >= 'A' and c <= 'F':
+        return (c as i32) - ('A' as i32) + 10
+    return -1
+
+fn parseValue(raw String, at &i32) Promise<Json>:
+    self.skipWs(raw, at)
+    if at >= raw.size:
+        return Promise::fail("json: unexpected end\n")
+    c char = raw.data[at]
+    if c == '"':
+        return self.parseText(raw, at)
+    if c == '{':
+        return self.parseObject(raw, at)
+    if c == '[':
+        return self.parseArray(raw, at)
+    if c == 't' or c == 'f' or c == 'n':
+        return self.parseWord(raw, at)
+    if c == '-' or (c >= '0' and c <= '9'):
+        return self.parseNumber(raw, at)
+    return Promise::fail("json: unexpected token\n")
+
+pub fn parse(raw String) Promise<Json>:
+    dummy Json
+    at i32 = 0
+    node Json
+    match dummy.parseValue(raw, &at):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::fail("json: parse pending\n")
+        case ok(got):
+            node = got
+    dummy.skipWs(raw, &at)
+    if at != raw.size:
+        return Promise::fail("json: trailing text\n")
+    return Promise::ok(node)

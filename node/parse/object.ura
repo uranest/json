@@ -1,0 +1,38 @@
+fn parseObject(raw String, at &i32) Promise<Json>:
+    at += 1
+    node Json = Json::object()
+    self.skipWs(raw, at)
+    if at < raw.size and raw.data[at] == '}':
+        at += 1
+        return Promise::ok(node)
+    while True:
+        self.skipWs(raw, at)
+        key String
+        match self.parseString(raw, at):
+            case fail(e):
+                return Promise::fail(e)
+            case pending():
+                return Promise::fail("json: parse pending\n")
+            case ok(got):
+                key = got
+        self.skipWs(raw, at)
+        if at >= raw.size or raw.data[at] != ':':
+            return Promise::fail("json: expected ':'\n")
+        at += 1
+        value Json
+        match self.parseValue(raw, at):
+            case fail(e):
+                return Promise::fail(e)
+            case pending():
+                return Promise::fail("json: parse pending\n")
+            case ok(got):
+                value = got
+        node.put(key, value)
+        self.skipWs(raw, at)
+        if at < raw.size and raw.data[at] == ',':
+            at += 1
+            continue
+        if at < raw.size and raw.data[at] == '}':
+            at += 1
+            return Promise::ok(node)
+        return Promise::fail("json: expected '}'\n")

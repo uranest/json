@@ -1,0 +1,32 @@
+enum JsonKind:
+    NIL
+    FLAG
+    NUM
+    TEXT
+    LIST
+    MAP
+
+struct Json:
+    kind JsonKind
+    flag bool
+    num i64
+    text String
+    list Array<Json>
+    keys Array<String>
+    vals Array<Json>
+
+    use "./make"
+    use "./edit"
+    use "./get"
+    use "./cast"
+    use "./encode"
+    use "./parse"
+
+operator = (left &Json, right &Json):
+    left.kind = right.kind
+    left.flag = right.flag
+    left.num = right.num
+    left.text = right.text
+    left.list = right.list
+    left.keys = right.keys
+    left.vals = right.vals

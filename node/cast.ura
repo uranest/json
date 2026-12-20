@@ -1,0 +1,14 @@
+fn asText() String:
+    if self.kind == JsonKind::TEXT:
+        return self.text
+    return ""
+
+fn asFlag() bool:
+    if self.kind == JsonKind::FLAG:
+        return self.flag
+    return False
+
+fn asNum() i64:
+    if self.kind == JsonKind::NUM:
+        return self.num
+    return 0

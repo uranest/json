@@ -1,0 +1,40 @@
+pub fn nil() Json:
+    node Json
+    node.kind = JsonKind::NIL
+    return node
+
+pub fn flag(value bool) Json:
+    node Json
+    node.kind = JsonKind::FLAG
+    node.flag = value
+    return node
+
+pub fn num(value i64) Json:
+    node Json
+    node.kind = JsonKind::NUM
+    node.num = value
+    return node
+
+pub fn text(value String) Json:
+    node Json
+    node.kind = JsonKind::TEXT
+    node.text = value
+    return node
+
+pub fn array() Json:
+    node Json
+    node.kind = JsonKind::LIST
+    return node
+
+pub fn object() Json:
+    node Json
+    node.kind = JsonKind::MAP
+    return node
+
+pub fn strings(items Array<String>) Json:
+    node Json = Json::array()
+    i i32 = 0
+    while i < items.size:
+        node.add(Json::text(items[i]))
+        i += 1
+    return node

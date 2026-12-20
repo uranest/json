@@ -1,0 +1,31 @@
+fn parseNumber(raw String, at &i32) Promise<Json>:
+    start i32 = at
+    if at < raw.size and raw.data[at] == '-':
+        at += 1
+    if at >= raw.size or raw.data[at] < '0' or raw.data[at] > '9':
+        return Promise::fail("json: bad number\n")
+    while at < raw.size and raw.data[at] >= '0' and raw.data[at] <= '9':
+        at += 1
+    if at < raw.size and raw.data[at] == '.':
+        at += 1
+        while at < raw.size and raw.data[at] >= '0' and raw.data[at] <= '9':
+            at += 1
+    text String = raw.substr(start, at - start)
+    return Promise::ok(Json::num(text.toInt() as i64))
+
+fn parseWord(raw String, at &i32) Promise<Json>:
+    c char = raw.data[at]
+    if c == 't':
+        if at + 4 <= raw.size and raw.substr(at, 4) == "true":
+            at += 4
+            return Promise::ok(Json::flag(True))
+        return Promise::fail("json: expected true\n")
+    if c == 'f':
+        if at + 5 <= raw.size and raw.substr(at, 5) == "false":
+            at += 5
+            return Promise::ok(Json::flag(False))
+        return Promise::fail("json: expected false\n")
+    if at + 4 <= raw.size and raw.substr(at, 4) == "null":
+        at += 4
+        return Promise::ok(Json::nil())
+    return Promise::fail("json: expected null\n")

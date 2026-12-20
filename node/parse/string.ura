@@ -1,0 +1,59 @@
+fn parseString(raw String, at &i32) Promise<String>:
+    if at >= raw.size or raw.data[at] != '"':
+        return Promise::fail("json: expected string\n")
+    at += 1
+    out String
+    while at < raw.size:
+        c char = raw.data[at]
+        at += 1
+        if c == '"':
+            return Promise::ok(out)
+        if c != '\\':
+            out.push(c)
+            continue
+        if at >= raw.size:
+            return Promise::fail("json: bad escape\n")
+        e char = raw.data[at]
+        at += 1
+        if e == '"' or e == '\\' or e == '/':
+            out.push(e)
+        elif e == 'n':
+            out.push('\n')
+        elif e == 'r':
+            out.push('\r')
+        elif e == 't':
+            out.push('\t')
+        elif e == 'b':
+            out.push(8 as char)
+        elif e == 'f':
+            out.push(12 as char)
+        elif e == 'u':
+            if at + 4 > raw.size:
+                return Promise::fail("json: bad unicode escape\n")
+            code i32 = 0
+            n i32 = 0
+            while n < 4:
+                v i32 = self.hexVal(raw.data[at])
+                if v < 0:
+                    return Promise::fail("json: bad unicode escape\n")
+                code = code * 16 + v
+                at += 1
+                n += 1
+            if code < 128:
+                out.push(code as char)
+            else:
+                out.push('?')
+        else:
+            return Promise::fail("json: bad escape\n")
+    return Promise::fail("json: unterminated string\n")
+
+fn parseText(raw String, at &i32) Promise<Json>:
+    text String
+    match self.parseString(raw, at):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::fail("json: parse pending\n")
+        case ok(got):
+            text = got
+    return Promise::ok(Json::text(text))
