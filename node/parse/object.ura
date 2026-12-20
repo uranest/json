@@ -7,26 +7,18 @@ fn parseObject(raw String, at &i32) Promise<Json>:
         return Promise::ok(node)
     while True:
         self.skipWs(raw, at)
-        key String
-        match self.parseString(raw, at):
-            case fail(e):
-                return Promise::fail(e)
-            case pending():
-                return Promise::fail("json: parse pending\n")
-            case ok(got):
-                key = got
+        key String = match self.parseString(raw, at):
+                     case fail(e):   return Promise::fail(e)
+                     case pending(): return Promise::fail("json: parse pending\n")
+                     case ok(got):   got
         self.skipWs(raw, at)
         if at >= raw.size or raw.data[at] != ':':
             return Promise::fail("json: expected ':'\n")
         at += 1
-        value Json
-        match self.parseValue(raw, at):
-            case fail(e):
-                return Promise::fail(e)
-            case pending():
-                return Promise::fail("json: parse pending\n")
-            case ok(got):
-                value = got
+        value Json = match self.parseValue(raw, at):
+                     case fail(e):   return Promise::fail(e)
+                     case pending(): return Promise::fail("json: parse pending\n")
+                     case ok(got):   got
         node.put(key, value)
         self.skipWs(raw, at)
         if at < raw.size and raw.data[at] == ',':

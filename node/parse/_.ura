@@ -39,14 +39,10 @@ fn parseValue(raw String, at &i32) Promise<Json>:
 pub fn parse(raw String) Promise<Json>:
     dummy Json
     at i32 = 0
-    node Json
-    match dummy.parseValue(raw, &at):
-        case fail(e):
-            return Promise::fail(e)
-        case pending():
-            return Promise::fail("json: parse pending\n")
-        case ok(got):
-            node = got
+    node Json = match dummy.parseValue(raw, &at):
+                case fail(e):   return Promise::fail(e)
+                case pending(): return Promise::fail("json: parse pending\n")
+                case ok(got):   got
     dummy.skipWs(raw, &at)
     if at != raw.size:
         return Promise::fail("json: trailing text\n")

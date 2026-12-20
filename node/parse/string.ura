@@ -48,12 +48,8 @@ fn parseString(raw String, at &i32) Promise<String>:
     return Promise::fail("json: unterminated string\n")
 
 fn parseText(raw String, at &i32) Promise<Json>:
-    text String
-    match self.parseString(raw, at):
-        case fail(e):
-            return Promise::fail(e)
-        case pending():
-            return Promise::fail("json: parse pending\n")
-        case ok(got):
-            text = got
+    text String = match self.parseString(raw, at):
+                  case fail(e):   return Promise::fail(e)
+                  case pending(): return Promise::fail("json: parse pending\n")
+                  case ok(got):   got
     return Promise::ok(Json::text(text))
