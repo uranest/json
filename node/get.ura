@@ -12,3 +12,32 @@ fn at(index i32) Json:
     if index < 0 or index >= self.list.size:
         return Json::nil()
     return self.list[index]
+
+fn textAt(key String) String:
+    got Json = self.field(key)
+    if got.kind != JsonKind::TEXT:
+        return ""
+    return got.asText()
+
+fn numAt(key String) i32:
+    got Json = self.field(key)
+    if got.kind != JsonKind::NUM:
+        return 0
+    return got.asNum() as i32
+
+fn has(key String) bool:
+    if self.kind != JsonKind::MAP:
+        return False
+    for i in Range::new(0, self.keys.size):
+        if self.keys[i] == key:
+            return True
+    return False
+
+fn miss(keys Array<String>) Array<String>:
+    gone Array<String>
+    for i in Range::new(0, keys.size):
+        key String
+        key = keys[i]
+        if not self.has(key):
+            gone.push(key)
+    return gone

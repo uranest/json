@@ -38,10 +38,13 @@ match Json::parse(body.encode()):
 | `Json::strings(items)` | array of strings |
 | `node.put(key, value)` | object field |
 | `node.add(value)` | array item |
-| `node.encode()` | `String` |
+| `node.encode()` / `node.write(&out)` | `String`, or append JSON into `out` |
 | `Json::parse(raw)` | `Promise<Json>` |
 | `node.field(key)` / `node.at(i)` | child, or `nil` |
 | `node.asText()` / `asFlag()` / `asNum()` | scalar read |
+| `node.textAt(key)` / `node.numAt(key)` | text or number field, or empty / `0` |
+| `node.has(key)` | true when that object field is present |
+| `node.miss(keys)` | names from `keys` that are not on the object |
 
 ## Used by
 

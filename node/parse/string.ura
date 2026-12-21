@@ -3,14 +3,20 @@ fn parseString(raw String, at &i32) Promise<String>:
         return Promise::fail("json: expected string\n")
     at += 1
     out String
+    start i32 = at
     while at < raw.size:
         c char = raw.data[at]
-        at += 1
         if c == '"':
+            out.appendAt(&raw, start, at - start)
+            at += 1
             return Promise::ok(out)
+        if (c as i32) < 32:
+            return Promise::fail("json: bad string\n")
         if c != '\\':
-            out.push(c)
+            at += 1
             continue
+        out.appendAt(&raw, start, at - start)
+        at += 1
         if at >= raw.size:
             return Promise::fail("json: bad escape\n")
         e char = raw.data[at]
@@ -43,6 +49,7 @@ fn parseString(raw String, at &i32) Promise<String>:
                 out.push('?')
         else:
             return Promise::fail("json: bad escape\n")
+        start = at
     return Promise::fail("json: unterminated string\n")
 
 fn parseText(raw String, at &i32) Promise<Json>:

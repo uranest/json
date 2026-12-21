@@ -1,6 +1,18 @@
-fn quoteText(value String) String:
-    out String
+fn needsEscape(value &String) bool:
+    for i in Range::new(0, value.size):
+        c char = value.data[i]
+        if c == '"' or c == '\\' or c == '\n' or c == '\r' or c == '\t':
+            return True
+        if (c as i32) < 32:
+            return True
+    return False
+
+fn writeText(out &String, value &String):
     out.push('"')
+    if not self.needsEscape(value):
+        out.append(value)
+        out.push('"')
+        return
     for i in Range::new(0, value.size):
         c char = value.data[i]
         if c == '"' or c == '\\':
@@ -18,41 +30,65 @@ fn quoteText(value String) String:
         else:
             out.push(c)
     out.push('"')
+
+fn quoteText(value String) String:
+    out String
+    self.writeText(&out, &value)
     return out
 
-fn encode() String:
+fn writeInt(out &String, value i64):
+    if value == 0:
+        out.push('0')
+        return
+    n i64 = value
+    if n < 0:
+        out.push('-')
+        n = 0 - n
+    digits Array<char>
+    while n > 0:
+        d i32 = (n % 10) as i32
+        digits.push(('0' as i32 + d) as char)
+        n = n / 10
+    i i32 = digits.size - 1
+    while i >= 0:
+        out.push(digits[i])
+        i -= 1
+
+fn write(out &String):
     if self.kind == JsonKind::NIL:
-        return "null"
+        out.join("null")
+        return
     if self.kind == JsonKind::FLAG:
         if self.flag:
-            return "true"
-        return "false"
+            out.join("true")
+            return
+        out.join("false")
+        return
     if self.kind == JsonKind::NUM:
-        return $"{self.num}"
+        self.writeInt(out, self.num)
+        return
     if self.kind == JsonKind::TEXT:
-        return self.quoteText(self.text)
+        self.writeText(out, &self.text)
+        return
     if self.kind == JsonKind::LIST:
-        out String = "["
+        out.push('[')
         for i in Range::new(0, self.list.size):
             if i > 0:
-                comma String = ","
-                out.join(comma.chars())
-            item String = self.list[i].encode()
-            out.join(item.chars())
-        end String = "]"
-        out.join(end.chars())
-        return out
-    out String = "{"
+                out.push(',')
+            self.list[i].write(out)
+        out.push(']')
+        return
+    out.push('{')
     for i in Range::new(0, self.keys.size):
         if i > 0:
-            comma String = ","
-            out.join(comma.chars())
-        key String = self.quoteText(self.keys[i])
-        out.join(key.chars())
-        colon String = ":"
-        out.join(colon.chars())
-        item String = self.vals[i].encode()
-        out.join(item.chars())
-    end String = "}"
-    out.join(end.chars())
+            out.push(',')
+        self.writeText(out, &self.keys[i])
+        out.push(':')
+        self.vals[i].write(out)
+    out.push('}')
+
+fn encode() String:
+    out String
+    out.reserve(256)
+    self.write(&out)
     return out
