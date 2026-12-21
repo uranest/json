@@ -28,3 +28,8 @@ match Json::parse(body.encode()):
 | `Json::parse(raw)` | `Promise<Json>` |
 | `node.field(key)` / `node.at(i)` | child, or `nil` |
 | `node.asText()` / `asFlag()` / `asNum()` | scalar read |
+
+## Examples
+
+This is a reusable library. It stays in [uranest](https://github.com/uranest).
+Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
