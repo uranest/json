@@ -1,11 +1,9 @@
 fn field(key String) Json:
     if self.kind != JsonKind::MAP:
         return Json::nil()
-    i i32 = 0
-    while i < self.keys.size:
+    for i in Range::new(0, self.keys.size):
         if self.keys[i] == key:
             return self.vals[i]
-        i += 1
     return Json::nil()
 
 fn at(index i32) Json:

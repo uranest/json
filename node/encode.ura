@@ -1,8 +1,7 @@
 fn quoteText(value String) String:
     out String
     out.push('"')
-    i i32 = 0
-    while i < value.size:
+    for i in Range::new(0, value.size):
         c char = value.data[i]
         if c == '"' or c == '\\':
             out.push('\\')
@@ -18,7 +17,6 @@ fn quoteText(value String) String:
             out.push('t')
         else:
             out.push(c)
-        i += 1
     out.push('"')
     return out
 
@@ -35,20 +33,17 @@ fn encode() String:
         return self.quoteText(self.text)
     if self.kind == JsonKind::LIST:
         out String = "["
-        i i32 = 0
-        while i < self.list.size:
+        for i in Range::new(0, self.list.size):
             if i > 0:
                 comma String = ","
                 out.join(comma.chars())
             item String = self.list[i].encode()
             out.join(item.chars())
-            i += 1
         end String = "]"
         out.join(end.chars())
         return out
     out String = "{"
-    i i32 = 0
-    while i < self.keys.size:
+    for i in Range::new(0, self.keys.size):
         if i > 0:
             comma String = ","
             out.join(comma.chars())
@@ -58,7 +53,6 @@ fn encode() String:
         out.join(colon.chars())
         item String = self.vals[i].encode()
         out.join(item.chars())
-        i += 1
     end String = "}"
     out.join(end.chars())
     return out

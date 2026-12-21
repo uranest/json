@@ -6,11 +6,9 @@ fn add(value Json):
 fn put(key String, value Json):
     if self.kind != JsonKind::MAP:
         self.kind = JsonKind::MAP
-    i i32 = 0
-    while i < self.keys.size:
+    for i in Range::new(0, self.keys.size):
         if self.keys[i] == key:
             self.vals[i] = value
             return
-        i += 1
     self.keys.push(key)
     self.vals.push(value)
