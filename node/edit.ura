@@ -1,11 +1,11 @@
 fn add(value Json):
-    if self.kind != JsonKind::LIST:
-        self.kind = JsonKind::LIST
+    if self.kind != Json::JsonKind::LIST:
+        self.kind = Json::JsonKind::LIST
     self.list.push(value)
 
 fn put(key String, value Json):
-    if self.kind != JsonKind::MAP:
-        self.kind = JsonKind::MAP
+    if self.kind != Json::JsonKind::MAP:
+        self.kind = Json::JsonKind::MAP
     for i in Range::new(0, self.keys.size):
         if self.keys[i] == key:
             self.vals[i] = value

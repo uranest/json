@@ -1,0 +1,7 @@
+enum JsonKind:
+    NIL
+    FLAG
+    NUM
+    TEXT
+    LIST
+    MAP

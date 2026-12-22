@@ -1,13 +1,5 @@
-enum JsonKind:
-    NIL
-    FLAG
-    NUM
-    TEXT
-    LIST
-    MAP
-
 struct Json:
-    kind JsonKind
+    kind Json::JsonKind
     flag bool
     num i64
     text String

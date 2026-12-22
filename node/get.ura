@@ -1,5 +1,5 @@
 fn field(key String) Json:
-    if self.kind != JsonKind::MAP:
+    if self.kind != Json::JsonKind::MAP:
         return Json::nil()
     for i in Range::new(0, self.keys.size):
         if self.keys[i] == key:
@@ -7,7 +7,7 @@ fn field(key String) Json:
     return Json::nil()
 
 fn at(index i32) Json:
-    if self.kind != JsonKind::LIST:
+    if self.kind != Json::JsonKind::LIST:
         return Json::nil()
     if index < 0 or index >= self.list.size:
         return Json::nil()
@@ -15,18 +15,18 @@ fn at(index i32) Json:
 
 fn textAt(key String) String:
     got Json = self.field(key)
-    if got.kind != JsonKind::TEXT:
+    if got.kind != Json::JsonKind::TEXT:
         return ""
     return got.asText()
 
 fn numAt(key String) i32:
     got Json = self.field(key)
-    if got.kind != JsonKind::NUM:
+    if got.kind != Json::JsonKind::NUM:
         return 0
     return got.asNum() as i32
 
 fn has(key String) bool:
-    if self.kind != JsonKind::MAP:
+    if self.kind != Json::JsonKind::MAP:
         return False
     for i in Range::new(0, self.keys.size):
         if self.keys[i] == key:

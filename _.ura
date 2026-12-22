@@ -9,4 +9,7 @@
 use "@/core"
 use "@/cstd"
 
+mod Json:
+    use "./kind"
+
 use "./node"

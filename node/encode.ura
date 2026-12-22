@@ -55,22 +55,22 @@ fn writeInt(out &String, value i64):
         i -= 1
 
 fn write(out &String):
-    if self.kind == JsonKind::NIL:
+    if self.kind == Json::JsonKind::NIL:
         out.join("null")
         return
-    if self.kind == JsonKind::FLAG:
+    if self.kind == Json::JsonKind::FLAG:
         if self.flag:
             out.join("true")
             return
         out.join("false")
         return
-    if self.kind == JsonKind::NUM:
+    if self.kind == Json::JsonKind::NUM:
         self.writeInt(out, self.num)
         return
-    if self.kind == JsonKind::TEXT:
+    if self.kind == Json::JsonKind::TEXT:
         self.writeText(out, &self.text)
         return
-    if self.kind == JsonKind::LIST:
+    if self.kind == Json::JsonKind::LIST:
         out.push('[')
         for i in Range::new(0, self.list.size):
             if i > 0:

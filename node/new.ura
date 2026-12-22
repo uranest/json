@@ -1,34 +1,34 @@
 pub fn nil() Json:
     node Json
-    node.kind = JsonKind::NIL
+    node.kind = Json::JsonKind::NIL
     return node
 
 pub fn flag(value bool) Json:
     node Json
-    node.kind = JsonKind::FLAG
+    node.kind = Json::JsonKind::FLAG
     node.flag = value
     return node
 
 pub fn num(value i64) Json:
     node Json
-    node.kind = JsonKind::NUM
+    node.kind = Json::JsonKind::NUM
     node.num = value
     return node
 
 pub fn text(value String) Json:
     node Json
-    node.kind = JsonKind::TEXT
+    node.kind = Json::JsonKind::TEXT
     node.text = value
     return node
 
 pub fn array() Json:
     node Json
-    node.kind = JsonKind::LIST
+    node.kind = Json::JsonKind::LIST
     return node
 
 pub fn object() Json:
     node Json
-    node.kind = JsonKind::MAP
+    node.kind = Json::JsonKind::MAP
     return node
 
 pub fn strings(items Array<String>) Json:
