@@ -15,6 +15,14 @@ pub fn num(value i64) Json:
     node.num = value
     return node
 
+// exact decimal text, such as 12.50. asNum still reads the whole part.
+pub fn decimal(raw String) Json:
+    node Json
+    node.kind = Json::JsonKind::NUM
+    node.digits = raw
+    node.num = raw.to<i64>()
+    return node
+
 pub fn text(value String) Json:
     node Json
     node.kind = Json::JsonKind::TEXT

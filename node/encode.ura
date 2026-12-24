@@ -65,6 +65,9 @@ fn write(out &String):
         out.join("false")
         return
     if self.kind == Json::JsonKind::NUM:
+        if self.digits.size > 0:
+            out.append(&self.digits)
+            return
         self.writeInt(out, self.num)
         return
     if self.kind == Json::JsonKind::TEXT:

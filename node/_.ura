@@ -2,6 +2,7 @@ struct Json:
     kind Json::JsonKind
     flag bool
     num i64
+    digits String
     text String
     list Array<Json>
     keys Array<String>
@@ -18,6 +19,7 @@ operator = (left &Json, right &Json):
     left.kind = right.kind
     left.flag = right.flag
     left.num = right.num
+    left.digits = right.digits
     left.text = right.text
     left.list = right.list
     left.keys = right.keys

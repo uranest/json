@@ -11,7 +11,7 @@ fn parseNumber(raw String, at &i32) Promise<Json>:
         while at < raw.size and raw.data[at] >= '0' and raw.data[at] <= '9':
             at += 1
     text String = raw.substr(start, at - start)
-    return Promise::ok(Json::num(text.to<i64>()))
+    return Promise::ok(Json::decimal(text))
 
 fn parseWord(raw String, at &i32) Promise<Json>:
     c char = raw.data[at]

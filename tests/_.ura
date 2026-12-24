@@ -1,0 +1,39 @@
+use "@/core"
+use "@/json"
+use "@/test"
+
+fn main() i32:
+    test::group("decimals")
+
+    match Json::parse("12.50"):
+        case fail(e):
+            test::check("parse 12.50", False)
+            io::err(e.chars())
+        case pending():
+            test::check("parse 12.50", False)
+        case ok(doc):
+            test::same("digits 12.50", doc.asDigits(), "12.50")
+            test::same("encode 12.50", doc.encode(), "12.50")
+            test::check("whole part stays 12", doc.asNum() == 12)
+
+    match Json::parse("{\"price\":12.50,\"qty\":3}"):
+        case fail(e):
+            test::check("parse object", False)
+            io::err(e.chars())
+        case pending():
+            test::check("parse object", False)
+        case ok(doc):
+            test::same("field digits", doc.field("price").asDigits(), "12.50")
+            test::same("field string", doc.field("price").asString(), "12.50")
+            test::check("qty stays int", doc.field("qty").asNum() == 3)
+            test::same("qty encode", doc.field("qty").encode(), "3")
+
+    price Json = Json::decimal("9.90")
+    test::same("decimal encode", price.encode(), "9.90")
+    test::check("decimal whole", price.asNum() == 9)
+
+    whole Json = Json::num(7)
+    test::same("int encode", whole.encode(), "7")
+    test::same("int digits", whole.asDigits(), "7")
+
+    return test::finish()

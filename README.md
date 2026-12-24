@@ -35,17 +35,26 @@ match Json::parse(body.encode()):
 |---|---|
 | `Json::object()` / `Json::array()` | empty object or array |
 | `Json::text/flag/num/nil` | scalar values |
+| `Json::decimal(text)` | number that keeps its fraction, such as `12.50` |
 | `Json::strings(items)` | array of strings |
 | `node.put(key, value)` | object field |
 | `node.add(value)` | array item |
 | `node.encode()` / `node.write(&out)` | `String`, or append JSON into `out` |
 | `Json::parse(raw)` | `Promise<Json>` |
 | `node.field(key)` / `node.at(i)` | child, or `nil` |
-| `node.asText()` / `asFlag()` / `asNum()` | scalar read |
+| `node.asText()` / `asFlag()` / `asNum()` / `asDigits()` | scalar read; `asDigits` keeps the fraction |
 | `node.asString()` | any value as text; `nil` is empty |
 | `node.textAt(key)` / `node.numAt(key)` | text or number field, or empty / `0` |
 | `node.has(key)` | true when that object field is present |
 | `node.miss(keys)` | names from `keys` that are not on the object |
+
+This package has no C library. `ura install json` is enough.
+
+## Tests
+
+```
+ura tests && ./check
+```
 
 ## Used by
 

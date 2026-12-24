@@ -13,13 +13,22 @@ fn asNum() i64:
         return self.num
     return 0
 
+// exact number text, including a fraction such as 12.50
+fn asDigits() String:
+    if self.kind != Json::JsonKind::NUM:
+        empty String
+        return empty
+    if self.digits.size > 0:
+        return self.digits
+    return $"{self.num}"
+
 // text of any JSON value: a string stays text, a number or flag becomes text, nil is empty
 fn asString() String:
     if self.kind == Json::JsonKind::TEXT:
         return self.asText()
 
     if self.kind == Json::JsonKind::NUM:
-        return $"{self.asNum()}"
+        return self.asDigits()
 
     if self.kind == Json::JsonKind::FLAG:
         if self.asFlag():
