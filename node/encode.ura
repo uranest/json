@@ -27,6 +27,12 @@ fn writeText(out &String, value &String):
         elif c == '\t':
             out.push('\\')
             out.push('t')
+        elif (c as i32) < 32:
+            hex String = "0123456789abcdef"
+            n i32 = c as i32
+            out.join("\\u00")
+            out.push(hex.data[n / 16])
+            out.push(hex.data[n % 16])
         else:
             out.push(c)
     out.push('"')

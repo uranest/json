@@ -1,5 +1,7 @@
 fn parseString(raw String, at &i32) Promise<String>:
-    if at >= raw.size or raw.data[at] != '"':
+    if at >= raw.size:
+        return Promise::fail("json: expected string\n")
+    if raw.data[at] != '"':
         return Promise::fail("json: expected string\n")
     at += 1
     out String

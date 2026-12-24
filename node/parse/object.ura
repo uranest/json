@@ -2,9 +2,10 @@ fn parseObject(raw String, at &i32) Promise<Json>:
     at += 1
     node Json = Json::object()
     self.skipWs(raw, at)
-    if at < raw.size and raw.data[at] == '}':
-        at += 1
-        return Promise::ok(node)
+    if at < raw.size:
+        if raw.data[at] == '}':
+            at += 1
+            return Promise::ok(node)
     while True:
         self.skipWs(raw, at)
         key String = match self.parseString(raw, at):
@@ -12,7 +13,9 @@ fn parseObject(raw String, at &i32) Promise<Json>:
                      case pending(): return Promise::fail("json: parse pending\n")
                      case ok(got):   got
         self.skipWs(raw, at)
-        if at >= raw.size or raw.data[at] != ':':
+        if at >= raw.size:
+            return Promise::fail("json: expected ':'\n")
+        if raw.data[at] != ':':
             return Promise::fail("json: expected ':'\n")
         at += 1
         value Json = match self.parseValue(raw, at):
@@ -21,10 +24,12 @@ fn parseObject(raw String, at &i32) Promise<Json>:
                      case ok(got):   got
         node.put(key, value)
         self.skipWs(raw, at)
-        if at < raw.size and raw.data[at] == ',':
-            at += 1
-            continue
-        if at < raw.size and raw.data[at] == '}':
-            at += 1
-            return Promise::ok(node)
+        if at < raw.size:
+            if raw.data[at] == ',':
+                at += 1
+                continue
+        if at < raw.size:
+            if raw.data[at] == '}':
+                at += 1
+                return Promise::ok(node)
         return Promise::fail("json: expected '}'\n")

@@ -1,43 +1,28 @@
 pub fn nil() Json:
-    node Json
-    node.kind = Json::JsonKind::NIL
-    return node
+    return {kind: Json::JsonKind::NIL}
 
 pub fn flag(value bool) Json:
-    node Json
-    node.kind = Json::JsonKind::FLAG
-    node.flag = value
-    return node
+    return {kind: Json::JsonKind::FLAG, flag: value}
 
 pub fn num(value i64) Json:
-    node Json
-    node.kind = Json::JsonKind::NUM
-    node.num = value
-    return node
+    return {kind: Json::JsonKind::NUM, num: value}
 
 // exact decimal text, such as 12.50. asNum still reads the whole part.
 pub fn decimal(raw String) Json:
-    node Json
-    node.kind = Json::JsonKind::NUM
-    node.digits = raw
-    node.num = raw.to<i64>()
-    return node
+    return {
+        kind: Json::JsonKind::NUM,
+        digits: raw,
+        num: raw.to<i64>()
+    }
 
 pub fn text(value String) Json:
-    node Json
-    node.kind = Json::JsonKind::TEXT
-    node.text = value
-    return node
+    return {kind: Json::JsonKind::TEXT, text: value}
 
 pub fn array() Json:
-    node Json
-    node.kind = Json::JsonKind::LIST
-    return node
+    return {kind: Json::JsonKind::LIST}
 
 pub fn object() Json:
-    node Json
-    node.kind = Json::JsonKind::MAP
-    return node
+    return {kind: Json::JsonKind::MAP}
 
 pub fn strings(items Array<String>) Json:
     node Json = Json::array()
