@@ -12,3 +12,22 @@ fn asNum() i64:
     if self.kind == Json::JsonKind::NUM:
         return self.num
     return 0
+
+// text of any JSON value: a string stays text, a number or flag becomes text, nil is empty
+fn asString() String:
+    if self.kind == Json::JsonKind::TEXT:
+        return self.asText()
+
+    if self.kind == Json::JsonKind::NUM:
+        return $"{self.asNum()}"
+
+    if self.kind == Json::JsonKind::FLAG:
+        if self.asFlag():
+            return String::new("True")
+        return String::new("False")
+
+    if self.kind == Json::JsonKind::NIL:
+        empty String
+        return empty
+
+    return self.encode()
